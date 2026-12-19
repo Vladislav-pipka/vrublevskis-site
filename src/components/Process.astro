@@ -1,21 +1,23 @@
 ---
 const steps = [
-  { title: 'Tell me what you need', text: 'A few lines in WhatsApp or Telegram are enough. Voice messages are fine too.' },
-  { title: 'We agree on the details', text: 'I ask a few questions, then we agree on what I will build, the price and the timeline.' },
-  { title: 'I build it', text: 'After a small upfront payment I start. You see progress along the way and can adjust things.' },
-  { title: 'Launch & support', text: 'I launch it, show you how everything works and stay in touch if anything comes up.' },
+  { title: 'Tell me what you need', text: 'A few lines in WhatsApp or Telegram are enough. Voice messages work too.' },
+  { title: 'We agree on the details', text: "I ask a few questions, then we settle what I'll build, the price and the deadline." },
+  { title: 'I build it', text: 'I start after a small upfront payment and show you progress as I go, so you can change things early.' },
+  { title: 'Launch and support', text: 'I put it live, show you how it works and stay in touch in case something comes up.' },
 ];
 ---
 
 <section class="section container" id="process" aria-labelledby="process-title">
   <div class="section-head">
-    <h2 id="process-title" class="display h-section">Simple and <em>clear</em>, from first message to launch</h2>
-    <p>No complicated contracts or tech talk. You always know what is happening and what comes next.</p>
+    <h2 id="process-title" class="display h-section" data-reveal>Simple and <em>clear</em>, from first message to launch</h2>
+    <p data-reveal>Plain language at every step, so you always know what's happening and what comes next.</p>
   </div>
+  <div class="steps-wrap" data-steps>
+  <span class="steps__line" data-steps-line aria-hidden="true"></span>
   <ol class="steps">
     {
       steps.map((s, i) => (
-        <li>
+        <li data-step>
           <span class="display step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{s.title}</h3>
           <p>{s.text}</p>
@@ -23,9 +25,14 @@ const steps = [
       ))
     }
   </ol>
+  </div>
 </section>
 
 <style>
+  .steps-wrap {
+    position: relative;
+  }
+
   .steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -39,6 +46,21 @@ const steps = [
     display: grid;
     align-content: start;
     gap: 14px;
+  }
+
+  .steps__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  :global(html:not(.motion)) .steps__line {
+    display: none;
   }
 
   .step__num {
@@ -64,6 +86,10 @@ const steps = [
     .steps {
       grid-template-columns: repeat(2, 1fr);
       row-gap: 48px;
+    }
+
+    .steps__line {
+      display: none;
     }
   }
 

@@ -3,30 +3,44 @@ import { site } from '../data/site';
 import whatsapp from 'lucide-static/icons/message-circle.svg?raw';
 import send from 'lucide-static/icons/send.svg?raw';
 
+const words = 'Websites and bots that work for your business'.split(' ');
+
 const messages = [
   { from: 'client', text: 'Hi! Can I book a haircut for Saturday?' },
   { from: 'bot', text: 'Sure! 11:00 and 14:30 are free. Which one works for you?' },
   { from: 'client', text: '14:30' },
-  { from: 'bot', text: "Done — Saturday at 14:30. I'll remind you the day before." },
+  { from: 'bot', text: "Done! Saturday at 14:30. I'll remind you the day before." },
 ];
 ---
 
-<section class="hero container" aria-labelledby="hero-title">
-  <div class="hero__text">
-    <p class="status"><span class="status__dot" aria-hidden="true"></span>Available for new projects</p>
-    <h1 id="hero-title" class="display hero__title">Websites and bots that <em>work</em> for your business</h1>
-    <p class="lead">
-      Tell me what you need in plain words. I take it from idea to a working result — fast, thanks to modern AI
-      tools, and with full control over every step.
+<section class="hero container" aria-labelledby="hero-title" data-hero>
+  <div class="hero__text" data-hero-text>
+    <p class="status hero__in" style="--d:0s"><span class="status__dot" aria-hidden="true"></span>Available for new projects</p>
+    <h1 id="hero-title" class="display hero__title">
+      {
+        words.map((w, i) => (
+          <>
+            <span class="w">
+              <span style={`--i:${i}`} class:list={{ em: w === 'work' }}>
+                {w}
+              </span>
+            </span>{' '}
+          </>
+        ))
+      }
+    </h1>
+    <p class="lead hero__in" style="--d:0.55s">
+      Tell me in plain words what you need, and I'll build it and get it running. I use AI tools, so the work goes
+      fast, and I read and test every part of it myself.
     </p>
-    <div class="hero__actions">
+    <div class="hero__actions hero__in" style="--d:0.7s">
       <a class="btn" href={site.whatsapp} target="_blank" rel="noopener"><Fragment set:html={whatsapp} />Message me on WhatsApp</a>
       <a class="btn btn--ghost" href={site.telegram} target="_blank" rel="noopener"><Fragment set:html={send} />Telegram</a>
     </div>
-    <p class="hero__note">I usually reply within a day · Riga, Latvia · working worldwide</p>
+    <p class="hero__note hero__in" style="--d:0.8s">I usually reply within a day · Riga, Latvia · remote</p>
   </div>
 
-  <figure class="chat" data-chat aria-label="Example: a Telegram booking bot chatting with a customer">
+  <figure class="chat hero__in" style="--d:0.5s" data-chat aria-label="Example: a Telegram booking bot chatting with a customer">
     <div class="chat__head">
       <span class="chat__avatar" aria-hidden="true">B</span>
       <div>
@@ -46,7 +60,7 @@ const messages = [
         <span></span><span></span><span></span>
       </li>
     </ol>
-    <figcaption class="chat__caption">Animated demo · a Telegram booking bot</figcaption>
+    <figcaption class="chat__caption">Animated example: a Telegram booking bot</figcaption>
   </figure>
 </section>
 
@@ -112,6 +126,54 @@ const messages = [
     line-height: 0.95;
     letter-spacing: -0.02em;
     max-width: 11ch;
+  }
+
+  .hero__title .w {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    vertical-align: top;
+  }
+
+  .hero__title .w > span {
+    display: inline-block;
+  }
+
+  .hero__title .em {
+    font-style: italic;
+    color: var(--accent);
+    padding-right: 0.04em;
+  }
+
+  :global(.motion) .hero__title .w > span {
+    animation: word-in 1s var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 55ms + 120ms);
+  }
+
+  :global(.motion) .hero__in {
+    animation: fade-up 0.9s var(--ease-out) backwards;
+    animation-delay: var(--d, 0s);
+  }
+
+  @keyframes word-in {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .hero__actions {

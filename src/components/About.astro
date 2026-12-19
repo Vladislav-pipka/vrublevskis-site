@@ -4,27 +4,29 @@ const languages = ['English', 'Latvian', 'Russian'];
 const path = [
   { year: '2022', text: 'Started with Python and my first Telegram bots' },
   { year: '2024', text: 'First websites and a Django online store' },
-  { year: '2025', text: 'Full-stack marketplace, started building NetTide' },
-  { year: '2026', text: 'NetTide on Google Play, launched PingWatch' },
+  { year: '2025', text: 'Built a full-stack marketplace and started NetTide' },
+  { year: '2026', text: 'Put NetTide on Google Play and launched PingWatch' },
 ];
 ---
 
 <section class="section section--surface" id="about" aria-labelledby="about-title">
   <div class="container about">
     <div class="about__story">
-      <h2 id="about-title" class="display h-section">Hi, I'm <em>Vladislavs</em></h2>
-      <p class="lead">
-        I'm a self-taught developer from Riga, Latvia. I've been writing code since 2022 and have built an Android app on
-        Google Play, a website-monitoring service and more than 15 Telegram bots.
+      <h2 id="about-title" class="display h-section" data-reveal>Hi, I'm <em>Vladislavs</em></h2>
+      <p class="lead" data-reveal>
+        I'm a self-taught developer from Riga, Latvia. I started writing code in 2022, and since then I've built an
+        Android app that's on Google Play, a website monitoring service and more than 15 Telegram bots.
       </p>
-      <p class="lead">
-        I work with modern AI tools, so things move fast — but I understand every part of what I build and always know
-        what is going on in your project.
+      <p class="lead" data-reveal>
+        I use AI tools to work faster, and I still read, test and understand every part of what I build. You'll always
+        know what's going on in your project.
       </p>
-      <p class="lead">You talk directly to the person who builds your project. No managers, no agency markup.</p>
+      <p class="lead" data-reveal>
+        You talk directly to the person building your project. There's no manager in between and no agency fee.
+      </p>
     </div>
 
-    <div class="about__facts">
+    <div class="about__facts" data-reveal-group>
       <div>
         <h3>Skills</h3>
         <ul class="chips">{skills.map((s) => <li class="chip">{s}</li>)}</ul>
@@ -32,7 +34,7 @@ const path = [
       <div>
         <h3>Languages</h3>
         <ul class="chips">{languages.map((s) => <li class="chip">{s}</li>)}</ul>
-        <p class="muted small note">We talk mostly in writing — messages and email.</p>
+        <p class="muted small note">We'll mostly talk in writing, over messages and email.</p>
       </div>
       <div>
         <h3>My path</h3>

@@ -18,10 +18,10 @@ const next = cases.find((x) => x.slug === c.next)!;
 const portrait = c.gallery?.every((g) => g.h > g.w);
 ---
 
-<Base title={`${c.title} — case study · Vladislavs Vrubļevskis`} description={c.summary}>
+<Base title={`${c.title}: case study · Vladislavs Vrubļevskis`} description={c.summary}>
   <article>
     <header class="container head">
-      <a class="back" href="/#work">← All work</a>
+      <a class="back" href="/#work">← Back to work</a>
       <p class="tag">{c.tag}</p>
       <h1 class="display">{c.title}</h1>
       <p class="lead">{c.summary}</p>

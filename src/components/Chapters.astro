@@ -1,0 +1,344 @@
+---
+import { chapters } from '../data/projects';
+const total = String(chapters.length).padStart(2, '0');
+---
+
+<section class="chapters" id="projects" aria-labelledby="chapters-title" data-chapters>
+  <div class="container chapters__head">
+    <h2 id="chapters-title" class="display h-section" data-reveal>Everything I've <em>built</em> since 2022</h2>
+    <p data-reveal>Two live products and four demo sites that I designed and built on my own. Scroll to go through them one by one.</p>
+  </div>
+
+  <div class="stage" data-stage>
+    <div class="stage__glows" aria-hidden="true">
+      {chapters.map((c, i) => <span class="glow" style={`--glow:${c.glow}`} data-glow={i} />)}
+    </div>
+
+    <div class="stage__list">
+      {
+        chapters.map((c, i) => (
+          <article class="chapter" data-chapter={i} aria-labelledby={`ch-${c.slug}`}>
+            <div class="chapter__text" data-chapter-text>
+              <p class="chapter__num">no. {i + 1}</p>
+              <h3 id={`ch-${c.slug}`} class="display chapter__title">{c.title}</h3>
+              <p class="chapter__desc">{c.text}</p>
+              <p class="chapter__meta">
+                {c.kind} · {c.year}
+              </p>
+              {c.href && (
+                <a class="arrow-link chapter__link" href={c.href}>
+                  {c.linkLabel} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+            <div class="chapter__media" data-chapter-media>
+              <div class="frame">
+                <div class="frame__bar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <span>{c.title}{c.kind === 'Demo website' ? ' · demo' : ''}</span>
+                </div>
+                <div class="frame__screen">
+                  <img
+                    class="frame__img frame__img--bw"
+                    src={c.image}
+                    alt=""
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                  />
+                  <div class="frame__color" data-color>
+                    <img class="frame__img" src={c.image} alt={c.alt} width="1200" height="750" loading="lazy" decoding="async" />
+                  </div>
+                  <span class="frame__line" data-line aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="stage__progress" aria-hidden="true">
+      <span class="stage__count"><b data-count>01</b> / {total}</span>
+      <span class="stage__bar"><i data-bar></i></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chapters {
+    position: relative;
+    background: var(--ink);
+    color: var(--bg);
+    padding-top: var(--section-y);
+  }
+
+  .chapters__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 80px;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+
+  .chapters__head h2 {
+    max-width: 14ch;
+  }
+
+  .chapters__head p {
+    max-width: 420px;
+    color: var(--dark-mute);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+
+  /* Default (no motion): a plain list, every project visible */
+  .stage {
+    position: relative;
+  }
+
+  .stage__glows,
+  .stage__progress {
+    display: none;
+  }
+
+  .stage__list {
+    display: grid;
+    gap: clamp(64px, 8vw, 112px);
+    width: 100%;
+    max-width: calc(1280px + var(--pad-x) * 2);
+    margin-inline: auto;
+    padding: 0 var(--pad-x) var(--section-y);
+  }
+
+  .chapter {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(32px, 6vw, 96px);
+  }
+
+  .chapter__text {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+
+  .chapter__num {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+
+  .chapter__title {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.95;
+  }
+
+  .chapter__desc {
+    max-width: 40ch;
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.55;
+    color: #e8e1d5;
+  }
+
+  .chapter__meta {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dark-mute);
+  }
+
+  .chapter__link {
+    margin-top: 6px;
+    color: var(--bg);
+  }
+
+  .chapter__link span[aria-hidden] {
+    color: var(--accent);
+  }
+
+  .frame {
+    border-radius: 22px;
+    overflow: hidden;
+    background: #2a2723;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+  }
+
+  .frame__bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding-inline: 16px;
+    color: var(--dark-mute);
+    font-size: 0.75rem;
+  }
+
+  .frame__bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4a453e;
+  }
+
+  .frame__bar span {
+    margin-left: 10px;
+  }
+
+  .frame__screen {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    overflow: hidden;
+    background: #1a1816;
+  }
+
+  .frame__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .frame__img--bw {
+    filter: grayscale(1) contrast(0.95) brightness(0.9);
+    display: none;
+  }
+
+  .frame__color {
+    position: absolute;
+    inset: 0;
+  }
+
+  .frame__line {
+    display: none;
+  }
+
+  /* Pinned mode, switched on by the motion script */
+  :global(.motion) .chapters.is-pinned .stage {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  :global(.motion) .chapters.is-pinned .stage__glows {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  :global(.motion) .chapters.is-pinned .glow {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(40% 45% at 72% 48%, var(--glow), transparent 70%),
+      radial-gradient(35% 40% at 18% 80%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 70%);
+    opacity: 0;
+  }
+
+  :global(.motion) .chapters.is-pinned .stage__list {
+    display: block;
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  :global(.motion) .chapters.is-pinned .chapter {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: calc(1280px + var(--pad-x) * 2);
+    margin-inline: auto;
+    padding: 96px var(--pad-x) 72px;
+  }
+
+  :global(.motion) .chapters.is-pinned .frame__img--bw,
+  :global(.motion) .chapters.is-pinned .frame__line {
+    display: block;
+  }
+
+  :global(.motion) .chapters.is-pinned .frame__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 18px 2px rgb(217 84 43 / 0.55);
+    top: 100%;
+  }
+
+  :global(.motion) .chapters.is-pinned .stage__progress {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: absolute;
+    left: var(--pad-x);
+    bottom: 32px;
+    font-size: 0.8125rem;
+    color: var(--dark-mute);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage__count b {
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .stage__bar {
+    position: relative;
+    width: 160px;
+    height: 2px;
+    background: rgb(255 255 255 / 0.15);
+    overflow: hidden;
+  }
+
+  .stage__bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @media (max-width: 860px) {
+    .chapters__head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .chapter {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .chapter__media {
+      order: -1;
+    }
+
+    :global(.motion) .chapters.is-pinned .chapter {
+      align-content: start;
+      padding-top: 84px;
+    }
+
+    :global(.motion) .chapters.is-pinned .stage__progress {
+      bottom: 20px;
+    }
+
+    .chapter__title {
+      font-size: clamp(2.75rem, 12vw, 4rem);
+    }
+
+    .chapter__text {
+      gap: 12px;
+    }
+  }
+</style>

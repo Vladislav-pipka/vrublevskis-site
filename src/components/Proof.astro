@@ -1,9 +1,9 @@
 ---
-const items = [
+const items: { value: string; label: string; to?: number; suffix?: string }[] = [
   { value: '2022', label: 'writing code since' },
-  { value: '15+', label: 'Telegram bots built' },
-  { value: '10', label: 'languages in my Android app' },
-  { value: '2', label: 'live products with real users' },
+  { value: '15+', label: 'Telegram bots built', to: 15, suffix: '+' },
+  { value: '10', label: 'languages in my Android app', to: 10, suffix: '' },
+  { value: '2', label: 'live products with real users', to: 2, suffix: '' },
 ];
 ---
 
@@ -12,7 +12,7 @@ const items = [
     {
       items.map((i) => (
         <li>
-          <span class="display proof__value">{i.value}</span>
+          <span class="display proof__value" data-count-to={i.to} data-suffix={i.suffix}>{i.value}</span>
           <span class="proof__label">{i.label}</span>
         </li>
       ))

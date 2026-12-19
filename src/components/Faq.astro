@@ -2,33 +2,33 @@
 const faq = [
   {
     q: 'How much does it cost?',
-    a: 'Every project is different, so there are no fixed prices here. Tell me what you need and you get a clear price before any work starts — no surprises later.',
+    a: "Prices depend on the task, so they aren't listed here. Tell me what you need, and you'll get a clear price before any work starts.",
   },
   {
     q: 'How long does it take?',
-    a: 'It depends on the size of the task. After a short chat I give you a realistic timeline, and you see progress along the way, not only at the end.',
+    a: "It depends on the size of the task. After a short chat I'll give you a realistic deadline, and you'll see progress along the way.",
   },
   {
     q: 'What do you need from me?',
-    a: 'A short description of the task and, if you have them, examples you like, texts and photos. I will ask about the rest.',
+    a: "A short description of the task. Examples you like, texts and photos help if you have them, and I'll ask about anything else.",
   },
   {
     q: 'What if something breaks after launch?',
-    a: "Just write to me — I'll find the problem and fix it. We agree on support before the start, so you know exactly what is included.",
+    a: "Write to me and I'll find the problem and fix it. We agree on support before we start, so you know what's included.",
   },
   {
     q: 'Can you work with my existing website or bot?',
-    a: 'Yes. I can fix bugs, add features or move things to a better setup. I look at the code first and tell you honestly what makes sense.',
+    a: "Yes. I can fix bugs, add features or move it to a better setup. I'll look at the code first and tell you honestly what makes sense.",
   },
 ];
 ---
 
 <section class="section container faq" id="faq" aria-labelledby="faq-title">
   <div class="faq__intro">
-    <h2 id="faq-title" class="display h-section">Questions people <em>usually</em> ask</h2>
-    <p class="muted">Didn't find your question? Just write to me — I'm happy to explain.</p>
+    <h2 id="faq-title" class="display h-section" data-reveal>Questions people <em>usually</em> ask</h2>
+    <p class="muted" data-reveal>Didn't find yours? Write to me and ask.</p>
   </div>
-  <div class="faq__list">
+  <div class="faq__list" data-reveal-group>
     {
       faq.map((f, i) => (
         <details name="faq" open={i === 0}>

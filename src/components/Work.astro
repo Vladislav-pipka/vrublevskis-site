@@ -10,18 +10,18 @@ const pingFacts = ['Live product', 'Free & paid plans', 'Real users', 'Stripe pa
 
 <section class="section container" id="work" aria-labelledby="work-title">
   <div class="section-head">
-    <h2 id="work-title" class="display h-section">Real products, used by <em>real</em> people</h2>
-    <p>Not just practice projects. Each of these is live and solves a real problem for its users.</p>
+    <h2 id="work-title" class="display h-section" data-reveal>Real products, used by <em>real</em> people</h2>
+    <p data-reveal>NetTide is on Google Play, and PingWatch is live with people signing up. Below them are an online store and my Telegram bots.</p>
   </div>
 
   <div class="cases">
-    <article class="card case">
+    <article class="card case" data-stack-card>
       <div class="case__text">
         <p class="case__tag">Android app · Google Play</p>
         <h3 class="display h-case">NetTide</h3>
         <p class="case__desc">
-          Protects sailors and travellers from surprise roaming bills. You choose which mobile networks are allowed — if
-          the phone connects to an expensive one, the app blocks mobile data before the bill grows.
+          Built for sailors and travellers who get surprise roaming bills. You pick which mobile networks are allowed,
+          and when the phone joins an expensive one, the app cuts mobile data.
         </p>
         <ul class="chips">{nettideFacts.map((f) => <li class="chip">{f}</li>)}</ul>
         <a class="arrow-link" href="/work/nettide/">Read the case <span aria-hidden="true">→</span></a>
@@ -29,13 +29,13 @@ const pingFacts = ['Live product', 'Free & paid plans', 'Real users', 'Stripe pa
       <div class="case__visual"><PhoneShowcase /></div>
     </article>
 
-    <article class="card case case--flip">
+    <article class="card case case--flip" data-stack-card>
       <div class="case__text">
         <p class="case__tag">Web service · pingwatch.org</p>
         <h3 class="display h-case">PingWatch</h3>
         <p class="case__desc">
-          Keeps an eye on websites and APIs around the clock. Every 5 minutes it checks that a site responds — and alerts
-          the owner in Telegram, Discord, Slack or by email the moment it goes down, and again when it's back.
+          Checks a website or API every 5 minutes. When it goes down, the owner gets a message in Telegram, Discord,
+          Slack or by email with the reason, and another one when the site is back.
         </p>
         <ul class="chips">{pingFacts.map((f) => <li class="chip">{f}</li>)}</ul>
         <a class="arrow-link" href="/work/pingwatch/">Read the case <span aria-hidden="true">→</span></a>
@@ -43,14 +43,14 @@ const pingFacts = ['Live product', 'Free & paid plans', 'Real users', 'Stripe pa
       <div class="case__visual"><MonitorDemo /></div>
     </article>
 
-    <div class="duo">
+    <div class="duo" data-stack-card>
       <article class="card mini">
         <div class="mini__visual"><ShopMock /></div>
         <p class="case__tag">Web app · Django + Flutter</p>
         <h3 class="display mini__title">Marketplace for products & services</h3>
         <p class="case__desc">
-          Catalog, cart, wishlist, orders and a personal account. A REST API on Django, the front end on Flutter Web,
-          everything packed in Docker.
+          One catalog for products and services, with a cart, wishlist, orders and user accounts. Django REST API,
+          Flutter Web front end, all running in Docker.
         </p>
         <a class="arrow-link" href="/work/marketplace/">Read the case <span aria-hidden="true">→</span></a>
       </article>
@@ -59,8 +59,8 @@ const pingFacts = ['Live product', 'Free & paid plans', 'Real users', 'Stripe pa
         <p class="case__tag">15+ Telegram bots</p>
         <h3 class="display mini__title">Bots that take work off your hands</h3>
         <p class="case__desc">
-          Site monitoring, news feeds, quizzes and exam practice, AI chat assistants, market-data alerts and a mini-shop
-          with orders right inside Telegram.
+          Site monitoring, news feeds, quizzes, exam practice, AI chat assistants, market-data alerts and a shop that
+          runs inside Telegram.
         </p>
         <a class="arrow-link" href="/work/telegram-bots/">Read the case <span aria-hidden="true">→</span></a>
       </article>
@@ -72,6 +72,28 @@ const pingFacts = ['Live product', 'Free & paid plans', 'Real users', 'Stripe pa
   .cases {
     display: grid;
     gap: 20px;
+  }
+
+  @media (min-width: 961px) {
+    [data-stack-card] {
+      position: sticky;
+      top: 96px;
+      transform-origin: 50% 0%;
+      will-change: transform;
+    }
+
+    [data-stack-card]:nth-child(2) {
+      top: 116px;
+    }
+
+    [data-stack-card]:nth-child(3) {
+      top: 136px;
+    }
+  }
+
+  .duo[data-stack-card] {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
   }
 
   .case {
