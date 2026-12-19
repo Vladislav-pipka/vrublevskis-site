@@ -1,0 +1,76 @@
+---
+const steps = [
+  { title: 'Tell me what you need', text: 'A few lines in WhatsApp or Telegram are enough. Voice messages are fine too.' },
+  { title: 'We agree on the details', text: 'I ask a few questions, then we agree on what I will build, the price and the timeline.' },
+  { title: 'I build it', text: 'After a small upfront payment I start. You see progress along the way and can adjust things.' },
+  { title: 'Launch & support', text: 'I launch it, show you how everything works and stay in touch if anything comes up.' },
+];
+---
+
+<section class="section container" id="process" aria-labelledby="process-title">
+  <div class="section-head">
+    <h2 id="process-title" class="display h-section">Simple and <em>clear</em>, from first message to launch</h2>
+    <p>No complicated contracts or tech talk. You always know what is happening and what comes next.</p>
+  </div>
+  <ol class="steps">
+    {
+      steps.map((s, i) => (
+        <li>
+          <span class="display step__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .step__num {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  h3 {
+    margin-top: 4px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    color: var(--mute);
+  }
+
+  @media (max-width: 960px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 48px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+      row-gap: 36px;
+    }
+  }
+</style>

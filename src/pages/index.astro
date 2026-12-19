@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Proof from '../components/Proof.astro';
+import Services from '../components/Services.astro';
+import Work from '../components/Work.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import Process from '../components/Process.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { projects, homeProjects } from '../data/projects';
+
+const homeItems = homeProjects.map((s) => projects.find((p) => p.slug === s)!).filter(Boolean);
+---
+
+<Base>
+  <Hero />
+  <Proof />
+  <Services />
+  <Work />
+  <section class="section section--surface" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="projects-title" class="display h-section">Everything I've <em>built</em> since 2022</h2>
+        <p>Websites, bots, apps and automation — from first experiments to live products.</p>
+      </div>
+      <ProjectGrid items={homeItems} />
+      <div class="more">
+        <a class="btn btn--ghost" href="/work/">See all projects</a>
+      </div>
+    </div>
+  </section>
+  <Process />
+  <About />
+  <Faq />
+  <Contact />
+</Base>
+
+<style>
+  .more {
+    margin-top: 48px;
+  }
+</style>

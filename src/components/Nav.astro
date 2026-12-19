@@ -1,0 +1,201 @@
+---
+import { nav } from '../data/site';
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="brand" href="/" aria-label="Vladislavs V. — home">
+      <span class="brand__dot" aria-hidden="true"></span>
+      <span>Vladislavs V.</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--small" href="/#contact">Let's talk</a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-button>
+        <span class="visually-hidden">Menu</span>
+        <span class="nav__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav class="container" aria-label="Mobile">
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition:
+      background-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .nav[data-scrolled] {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 84px;
+    transition: min-height 240ms var(--ease-out);
+  }
+
+  .nav[data-scrolled] .nav__inner {
+    min-height: 68px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+
+  .brand__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .nav__links {
+    display: flex;
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  .nav__links a {
+    color: var(--mute);
+    font-weight: 500;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .nav__links a:hover {
+    color: var(--ink);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav__menu {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    place-items: center;
+  }
+
+  .nav__bars {
+    display: grid;
+    gap: 6px;
+    width: 22px;
+  }
+
+  .nav__bars span {
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .nav__menu[aria-expanded='true'] .nav__bars span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .nav__menu[aria-expanded='true'] .nav__bars span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    padding-block: 8px 20px;
+  }
+
+  .mobile-menu nav {
+    display: grid;
+  }
+
+  .mobile-menu a {
+    padding: 14px 0;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .nav__links {
+      display: none;
+    }
+
+    .nav__menu {
+      display: grid;
+    }
+
+    .nav {
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav__inner,
+    .nav[data-scrolled] .nav__inner {
+      min-height: 64px;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (header) {
+    const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    matchMedia('(min-width: 861px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

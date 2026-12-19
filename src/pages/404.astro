@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found — Vladislavs Vrubļevskis">
+  <section class="container nf">
+    <h1 class="display">This page <em>doesn't exist</em></h1>
+    <p class="lead">Maybe the link is old. Everything important is on the home page.</p>
+    <a class="btn" href="/">Back to home</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    display: grid;
+    justify-items: start;
+    gap: 24px;
+    padding-block: clamp(80px, 14vw, 180px);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    max-width: 12ch;
+  }
+</style>

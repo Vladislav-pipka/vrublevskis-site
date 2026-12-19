@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import Contact from '../../components/Contact.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base title="All projects — Vladislavs Vrubļevskis" description="Websites, Telegram bots, apps and automation I have built since 2022.">
+  <section class="container page-head">
+    <a class="back" href="/">← Home</a>
+    <h1 class="display">All <em>projects</em></h1>
+    <p class="lead">
+      Everything I've built since 2022 — live products, client-style websites, bots and the small experiments I learned
+      from.
+    </p>
+  </section>
+  <section class="container work">
+    <ProjectGrid items={projects} />
+  </section>
+  <Contact />
+</Base>
+
+<style>
+  .page-head {
+    display: grid;
+    gap: 24px;
+    padding-block: clamp(32px, 6vw, 72px) clamp(40px, 5vw, 56px);
+  }
+
+  .back {
+    color: var(--mute);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  h1 {
+    font-size: clamp(3.25rem, 7vw, 6rem);
+  }
+
+  .work {
+    padding-bottom: var(--section-y);
+  }
+</style>

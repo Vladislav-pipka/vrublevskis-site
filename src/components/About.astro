@@ -1,0 +1,115 @@
+---
+const skills = ['Python', 'JavaScript', 'HTML & CSS', 'Django', 'REST APIs', 'Flutter', 'Telegram bots', 'Supabase', 'PostgreSQL', 'Stripe', 'Docker', 'Web scraping'];
+const languages = ['English', 'Latvian', 'Russian'];
+const path = [
+  { year: '2022', text: 'Started with Python and my first Telegram bots' },
+  { year: '2024', text: 'First websites and a Django online store' },
+  { year: '2025', text: 'Full-stack marketplace, started building NetTide' },
+  { year: '2026', text: 'NetTide on Google Play, launched PingWatch' },
+];
+---
+
+<section class="section section--surface" id="about" aria-labelledby="about-title">
+  <div class="container about">
+    <div class="about__story">
+      <h2 id="about-title" class="display h-section">Hi, I'm <em>Vladislavs</em></h2>
+      <p class="lead">
+        I'm a self-taught developer from Riga, Latvia. I've been writing code since 2022 and have built an Android app on
+        Google Play, a website-monitoring service and more than 15 Telegram bots.
+      </p>
+      <p class="lead">
+        I work with modern AI tools, so things move fast — but I understand every part of what I build and always know
+        what is going on in your project.
+      </p>
+      <p class="lead">You talk directly to the person who builds your project. No managers, no agency markup.</p>
+    </div>
+
+    <div class="about__facts">
+      <div>
+        <h3>Skills</h3>
+        <ul class="chips">{skills.map((s) => <li class="chip">{s}</li>)}</ul>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <ul class="chips">{languages.map((s) => <li class="chip">{s}</li>)}</ul>
+        <p class="muted small note">We talk mostly in writing — messages and email.</p>
+      </div>
+      <div>
+        <h3>My path</h3>
+        <ol class="path">
+          {
+            path.map((p) => (
+              <li>
+                <span class="display">{p.year}</span>
+                <span>{p.text}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    gap: clamp(48px, 8vw, 96px);
+  }
+
+  .about__story {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+  }
+
+  .about__story h2 {
+    margin-bottom: 8px;
+  }
+
+  .about__facts {
+    display: grid;
+    align-content: start;
+    gap: 36px;
+  }
+
+  h3 {
+    margin-bottom: 14px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .note {
+    margin-top: 12px;
+  }
+
+  .path {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .path li {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  .path .display {
+    flex: none;
+    width: 64px;
+    font-size: 1.875rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  @media (max-width: 960px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

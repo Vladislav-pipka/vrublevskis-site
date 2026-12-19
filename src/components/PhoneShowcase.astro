@@ -1,0 +1,140 @@
+---
+interface Props {
+  screens?: { src: string; alt: string }[];
+  side?: { src: string; alt: string };
+}
+const {
+  screens = [
+    { src: '/img/nettide-countries.webp', alt: 'NetTide: list of countries with a search field' },
+    { src: '/img/nettide-operators.webp', alt: 'NetTide: mobile operators in Latvia with price per MB' },
+    { src: '/img/nettide-threshold.webp', alt: 'NetTide: block networks more expensive than a chosen price' },
+    { src: '/img/nettide-schedule.webp', alt: 'NetTide: schedule settings from 23:00 to 09:00' },
+  ],
+  side = { src: '/img/nettide-languages.webp', alt: 'NetTide: language selection with 10 languages' },
+} = Astro.props;
+---
+
+<div class="showcase" data-phones>
+  <div class="phone phone--main">
+    <div class="phone__screen">
+      {
+        screens.map((s, i) => (
+          <img
+            src={s.src}
+            alt={s.alt}
+            width="496"
+            height="960"
+            loading="lazy"
+            decoding="async"
+            class:list={['phone__img', { 'is-active': i === 0 }]}
+            data-screen
+          />
+        ))
+      }
+    </div>
+  </div>
+  <div class="phone phone--side" aria-hidden="true">
+    <div class="phone__screen">
+      <img src={side.src} alt="" width="537" height="960" loading="lazy" decoding="async" class="phone__img is-active" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .showcase {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    padding: 36px 24px;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+
+  .phone {
+    flex: none;
+    padding: 8px;
+    border-radius: 34px;
+    background: #16181c;
+    box-shadow: 0 30px 60px -20px rgb(40 20 0 / 0.35);
+  }
+
+  .phone--main {
+    width: 220px;
+  }
+
+  .phone--side {
+    width: 180px;
+    transform: translateY(28px);
+    opacity: 0.96;
+  }
+
+  .phone__screen {
+    position: relative;
+    aspect-ratio: 496 / 960;
+    border-radius: 27px;
+    overflow: hidden;
+    background: #f3f6fb;
+  }
+
+  .phone__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(1.02);
+    transition:
+      opacity 520ms var(--ease-out),
+      filter 520ms var(--ease-out),
+      transform 700ms var(--ease-out);
+  }
+
+  .phone__img.is-active {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  @media (max-width: 560px) {
+    .showcase {
+      min-height: 0;
+      gap: 16px;
+      padding: 28px 16px;
+    }
+
+    .phone--main {
+      width: 46%;
+    }
+
+    .phone--side {
+      width: 38%;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-phones]').forEach((root) => {
+    const imgs = Array.from(root.querySelectorAll<HTMLElement>('[data-screen]'));
+    if (imgs.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    let timer: number | undefined;
+    const step = () => {
+      imgs[i].classList.remove('is-active');
+      i = (i + 1) % imgs.length;
+      imgs[i].classList.add('is-active');
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(step, 2600);
+    }, { threshold: 0.4 }).observe(root);
+  });
+</script>

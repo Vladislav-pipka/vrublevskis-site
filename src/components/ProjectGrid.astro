@@ -1,0 +1,230 @@
+---
+import { kinds, type Project } from '../data/projects';
+import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
+
+interface Props {
+  items: Project[];
+  filters?: boolean;
+}
+const { items, filters = true } = Astro.props;
+const used = kinds.filter((k) => items.some((p) => p.kinds.includes(k.id)));
+---
+
+<div class="grid-wrap" data-grid>
+  {
+    filters && (
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+        {used.map((k) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={k.id}>
+            {k.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <ul class="tiles">
+    {
+      items.map((p) => {
+        const Tag = p.href ? 'a' : 'div';
+        return (
+          <li class="tile" data-kinds={p.kinds.join(' ')} style={`view-transition-name: tile-${p.slug}`}>
+            <Tag
+              class="tile__link"
+              href={p.href}
+              target={p.external ? '_blank' : undefined}
+              rel={p.external ? 'noopener' : undefined}
+            >
+              <div class="tile__media">
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    srcset={p.image.includes('nettide-') ? undefined : `${p.image.replace('.webp', '-600.webp')} 600w, ${p.image} 1200w`}
+                    sizes="(max-width: 480px) 100vw, (max-width: 860px) 50vw, (max-width: 1100px) 33vw, 300px"
+                    alt=""
+                    width="1200"
+                    height="750"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="tile__glyph display" aria-hidden="true">
+                    {p.glyph}
+                  </span>
+                )}
+                {p.href && <span class="tile__go" aria-hidden="true" set:html={arrowUpRight} />}
+              </div>
+              <div class="tile__text">
+                <h3>{p.title}</h3>
+                <p>{p.meta}</p>
+              </div>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+  }
+
+  .filter {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .filter:active {
+    transform: scale(0.97);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 36px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tile[hidden] {
+    display: none;
+  }
+
+  .tile__link {
+    display: grid;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .tile__media {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+  }
+
+  .tile__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .tile__glyph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .tile__go {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+
+  .tile__go :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tile__text h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .tile__text p {
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.tile__link:hover .tile__media img {
+      transform: scale(1.03);
+    }
+
+    a.tile__link:hover .tile__go,
+    a.tile__link:focus-visible .tile__go {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1100px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tiles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-grid]').forEach((root) => {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.tile'));
+    const apply = (f: string) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      tiles.forEach((t) => (t.hidden = f !== 'all' && !t.dataset.kinds!.split(' ').includes(f)));
+    };
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const f = b.dataset.filter!;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'startViewTransition' in document) {
+          (document as any).startViewTransition(() => apply(f));
+        } else apply(f);
+      }),
+    );
+  });
+</script>

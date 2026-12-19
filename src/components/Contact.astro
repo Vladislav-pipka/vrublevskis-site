@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+import msg from 'lucide-static/icons/message-circle.svg?raw';
+import send from 'lucide-static/icons/send.svg?raw';
+import mail from 'lucide-static/icons/mail.svg?raw';
+---
+
+<section class="container contact-wrap" id="contact" aria-labelledby="contact-title">
+  <div class="contact">
+    <h2 id="contact-title" class="display contact__title">Have a task in mind? <em>Let's talk.</em></h2>
+    <p class="contact__text">
+      Write to me — we'll talk it through and agree on everything. Estimates are free, and I usually reply within a day.
+    </p>
+    <div class="contact__actions">
+      <a class="btn btn--light" href={site.whatsapp} target="_blank" rel="noopener"><Fragment set:html={msg} />WhatsApp</a>
+      <a class="btn btn--light" href={site.telegram} target="_blank" rel="noopener"><Fragment set:html={send} />Telegram</a>
+      <a class="btn btn--light" href={`mailto:${site.email}`}><Fragment set:html={mail} />Email</a>
+    </div>
+    <p class="contact__email">{site.email}</p>
+  </div>
+</section>
+
+<style>
+  .contact-wrap {
+    padding-block: 24px clamp(64px, 8vw, 96px);
+  }
+
+  .contact {
+    display: grid;
+    justify-items: center;
+    gap: 28px;
+    padding: clamp(64px, 9vw, 112px) clamp(24px, 6vw, 96px);
+    border-radius: 40px;
+    background: var(--ink);
+    color: var(--bg);
+    text-align: center;
+  }
+
+  .contact__title {
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 0.98;
+    max-width: 14ch;
+  }
+
+  .contact__title em {
+    color: var(--accent);
+  }
+
+  .contact__text {
+    max-width: 52ch;
+    color: var(--dark-mute);
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .contact__email {
+    font-size: 0.875rem;
+    color: var(--dark-mute);
+  }
+
+  @media (max-width: 560px) {
+    .contact {
+      border-radius: 28px;
+    }
+
+    .contact__actions {
+      display: grid;
+      width: 100%;
+    }
+  }
+</style>

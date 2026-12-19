@@ -1,0 +1,244 @@
+---
+const monitors = [
+  { name: 'example-shop.com', uptime: '99.9%', incident: true },
+  { name: 'api.example-app.io', uptime: '100%' },
+  { name: 'studio-booking.com', uptime: '100%' },
+];
+const BARS = 24;
+---
+
+<div class="monitor" data-monitor>
+  <div class="board">
+    <div class="board__head">
+      <p>Monitors</p>
+      <p class="muted small">checked every 5 min</p>
+    </div>
+    <ul class="board__list">
+      {
+        monitors.map((m) => (
+          <li class="row" data-row data-incident={m.incident ? '' : undefined}>
+            <span class="row__dot" data-dot aria-hidden="true" />
+            <span class="row__name">{m.name}</span>
+            <span class="bars" aria-hidden="true" data-bars>
+              {Array.from({ length: BARS }, (_, i) => (
+                <i class:list={{ down: m.incident && i === BARS - 6 }} />
+              ))}
+            </span>
+            <span class="row__up">{m.uptime}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="off">
+    <span class="toast__icon" aria-hidden="true"></span>
+    <div>
+      <p class="toast__from">PingWatch · Telegram</p>
+      <p class="toast__text" data-toast-text>example-shop.com is down (502). I'll tell you as soon as it's back.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .monitor {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    overflow: hidden;
+  }
+
+  .board {
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .board__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+
+  .board__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 0.8125rem;
+  }
+
+  .row__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ok);
+    transition: background-color 300ms ease;
+  }
+
+  .row[data-state='down'] .row__dot {
+    background: var(--bad);
+  }
+
+  .row__name {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .row__up {
+    color: var(--mute);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bars {
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+    width: 166px;
+  }
+
+  .bars :global(i) {
+    flex: none;
+    width: 5px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--ok);
+  }
+
+  .bars :global(i.down) {
+    background: var(--bad);
+  }
+
+  .toast {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    width: min(420px, 100%);
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--ink);
+    color: #fff;
+    box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.3);
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+  }
+
+  .monitor[data-live] .toast:not(.is-shown) {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+
+  .toast__icon {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .toast.is-ok .toast__icon {
+    background: var(--ok);
+  }
+
+  .toast__from {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dark-mute);
+  }
+
+  .toast__text {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 560px) {
+    .monitor {
+      min-height: 0;
+    }
+
+    .bars {
+      width: 54px;
+    }
+
+    .row__up {
+      font-size: 0.75rem;
+    }
+
+    .row {
+      gap: 8px;
+      padding: 10px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-monitor]').forEach((root) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-row]'));
+    const toast = root.querySelector<HTMLElement>('[data-toast]')!;
+    const toastText = root.querySelector<HTMLElement>('[data-toast-text]')!;
+    root.setAttribute('data-live', '');
+
+    let tick = 0;
+    let timer: number | undefined;
+    const incident = rows.find((r) => r.hasAttribute('data-incident'));
+
+    const push = (row: HTMLElement, down: boolean) => {
+      const bars = row.querySelector<HTMLElement>('[data-bars]')!;
+      const bar = document.createElement('i');
+      if (down) bar.className = 'down';
+      bars.appendChild(bar);
+      bars.firstElementChild?.remove();
+      bar.animate([{ transform: 'scaleY(0.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], {
+        duration: 320,
+        easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+      });
+    };
+
+    const step = () => {
+      tick = (tick + 1) % 12;
+      const down = tick >= 3 && tick < 6;
+      rows.forEach((r) => push(r, r === incident && down));
+      if (incident) incident.dataset.state = down ? 'down' : 'up';
+      if (tick === 3) {
+        toast.classList.remove('is-ok');
+        toastText.textContent = "example-shop.com is down (502). I'll tell you as soon as it's back.";
+        toast.classList.add('is-shown');
+      } else if (tick === 6) {
+        toast.classList.add('is-ok');
+        toastText.textContent = 'example-shop.com is back up. It was down for 15 minutes.';
+      } else if (tick === 9) {
+        toast.classList.remove('is-shown');
+      }
+    };
+
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) timer = window.setInterval(step, 1300);
+    }, { threshold: 0.4 }).observe(root);
+  });
+</script>

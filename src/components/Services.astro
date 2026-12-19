@@ -1,0 +1,114 @@
+---
+import web from 'lucide-static/icons/app-window.svg?raw';
+import bot from 'lucide-static/icons/bot.svg?raw';
+import flow from 'lucide-static/icons/workflow.svg?raw';
+import wrench from 'lucide-static/icons/wrench.svg?raw';
+
+const services = [
+  {
+    icon: web,
+    title: 'Websites',
+    text: 'Landing pages, business-card sites and online stores. Fast, clean and easy to use on a phone.',
+  },
+  {
+    icon: bot,
+    title: 'Telegram bots',
+    text: 'Bookings, orders, reminders and answers to common questions — your customers get help 24/7.',
+  },
+  {
+    icon: flow,
+    title: 'Automation & routine',
+    text: 'Spreadsheets, data collection, reports, moving data between tools. The boring work, done for you.',
+  },
+  {
+    icon: wrench,
+    title: 'Fixes & improvements',
+    text: 'Something broke or needs a new feature? I dig into the existing code and sort it out.',
+  },
+];
+---
+
+<section class="section container" id="services" aria-labelledby="services-title">
+  <div class="section-head">
+    <h2 id="services-title" class="display h-section">What I can <em>help</em> you with</h2>
+    <p>From a small fix to a whole project. You explain the problem — I find the simplest way to solve it.</p>
+  </div>
+  <ul class="services">
+    {
+      services.map((s) => (
+        <li class="card service">
+          <span class="service__icon" aria-hidden="true" set:html={s.icon} />
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding: 32px;
+    border-radius: var(--radius-md);
+  }
+
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 28px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .service__icon :global(svg) {
+    width: 24px;
+    height: 24px;
+    stroke-width: 1.75;
+  }
+
+  h3 {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  p {
+    color: var(--mute);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1100px) {
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .services {
+      grid-template-columns: 1fr;
+    }
+
+    .service {
+      padding: 26px;
+    }
+
+    .service__icon {
+      margin-bottom: 12px;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+const items = [
+  { name: 'Ceramic mug', kind: 'Product' },
+  { name: 'Home cleaning', kind: 'Service' },
+  { name: 'Linen tote', kind: 'Product' },
+];
+---
+
+<div class="shop" aria-hidden="true">
+  <div class="shop__bar">
+    <span>Catalog</span>
+    <span class="shop__cart">Cart <b>2</b></span>
+  </div>
+  <div class="shop__grid">
+    {
+      items.map((it, i) => (
+        <div class="item">
+          <div class:list={['item__img', `item__img--${i}`]} />
+          <p class="item__kind">{it.kind}</p>
+          <p class="item__name">{it.name}</p>
+          <span class="item__btn">{it.kind === 'Service' ? 'Book' : 'Add to cart'}</span>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .shop {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    border-radius: 22px;
+    background: var(--accent-soft);
+  }
+
+  .shop__bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .shop__cart b {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 4px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.6875rem;
+  }
+
+  .shop__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .item {
+    display: grid;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .item__img {
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e9dccb, #d7c6af);
+  }
+
+  .item__img--1 {
+    background: linear-gradient(135deg, #dfe5dc, #c5d0c1);
+  }
+
+  .item__img--2 {
+    background: linear-gradient(135deg, #efe4d6, #e1cdb6);
+  }
+
+  .item__kind {
+    font-size: 0.6875rem;
+    color: var(--mute);
+  }
+
+  .item__name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .item__btn {
+    margin-top: 4px;
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 560px) {
+    .shop {
+      padding: 18px;
+    }
+
+    .shop__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .item:nth-child(3) {
+      display: none;
+    }
+  }
+</style>

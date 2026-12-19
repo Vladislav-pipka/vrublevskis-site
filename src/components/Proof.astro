@@ -1,0 +1,70 @@
+---
+const items = [
+  { value: '2022', label: 'writing code since' },
+  { value: '15+', label: 'Telegram bots built' },
+  { value: '10', label: 'languages in my Android app' },
+  { value: '2', label: 'live products with real users' },
+];
+---
+
+<section class="proof" aria-label="In numbers">
+  <ul class="container proof__list">
+    {
+      items.map((i) => (
+        <li>
+          <span class="display proof__value">{i.value}</span>
+          <span class="proof__label">{i.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .proof {
+    border-block: 1px solid var(--line);
+  }
+
+  .proof__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-block: 0;
+    padding-block: 44px;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 6px;
+    padding-inline: 32px;
+    border-left: 1px solid var(--line);
+  }
+
+  li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .proof__value {
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .proof__label {
+    color: var(--mute);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 860px) {
+    .proof__list {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: 32px;
+    }
+
+    li:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

@@ -1,0 +1,279 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+import PhoneShowcase from '../../components/PhoneShowcase.astro';
+import MonitorDemo from '../../components/MonitorDemo.astro';
+import ShopMock from '../../components/ShopMock.astro';
+import BotChips from '../../components/BotChips.astro';
+import { cases, type CaseStudy } from '../../data/cases';
+import arrowUpRight from 'lucide-static/icons/arrow-up-right.svg?raw';
+import check from 'lucide-static/icons/check.svg?raw';
+
+export function getStaticPaths() {
+  return cases.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+
+const { c } = Astro.props as { c: CaseStudy };
+const next = cases.find((x) => x.slug === c.next)!;
+const portrait = c.gallery?.every((g) => g.h > g.w);
+---
+
+<Base title={`${c.title} — case study · Vladislavs Vrubļevskis`} description={c.summary}>
+  <article>
+    <header class="container head">
+      <a class="back" href="/#work">← All work</a>
+      <p class="tag">{c.tag}</p>
+      <h1 class="display">{c.title}</h1>
+      <p class="lead">{c.summary}</p>
+      {
+        c.link && (
+          <a class="btn" href={c.link.href} target="_blank" rel="noopener">
+            {c.link.label}
+            <Fragment set:html={arrowUpRight} />
+          </a>
+        )
+      }
+      <dl class="meta">
+        {
+          c.meta.map((m) => (
+            <div>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <div class="container visual">
+      {c.visual === 'phones' && <PhoneShowcase />}
+      {c.visual === 'monitor' && <MonitorDemo />}
+      {c.visual === 'shop' && <ShopMock />}
+      {c.visual === 'bots' && <BotChips />}
+    </div>
+
+    <div class="container body">
+      <section>
+        <h2 class="display">The problem</h2>
+        <p class="lead">{c.problem}</p>
+      </section>
+      <section>
+        <h2 class="display">What I built</h2>
+        <ul class="built">
+          {
+            c.built.map((b) => (
+              <li>
+                <span class="tick" aria-hidden="true" set:html={check} />
+                {b}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+      {
+        c.tricky && (
+          <section>
+            <h2 class="display">{c.tricky.title}</h2>
+            <p class="lead">{c.tricky.text}</p>
+          </section>
+        )
+      }
+      <section>
+        <h2 class="display">Tools</h2>
+        <ul class="chips">{c.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+      </section>
+    </div>
+
+    {
+      c.gallery && (
+        <div class:list={['container', 'gallery', { 'gallery--portrait': portrait }]}>
+          {c.gallery.map((g) => (
+            <figure>
+              <img src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" decoding="async" />
+            </figure>
+          ))}
+        </div>
+      )
+    }
+
+    <nav class="container next" aria-label="Next case">
+      <a href={`/work/${next.slug}/`}>
+        <span class="muted small">Next case</span>
+        <span class="display">{next.title} <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+  </article>
+  <Contact />
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    justify-items: start;
+    gap: 22px;
+    padding-block: clamp(32px, 6vw, 72px) clamp(40px, 5vw, 56px);
+  }
+
+  .back {
+    color: var(--mute);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  .tag {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--mute);
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: 0.92;
+  }
+
+  .head .lead {
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    max-width: 40ch;
+    color: var(--ink);
+  }
+
+  .btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    margin: 16px 0 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .meta dt {
+    font-size: 0.8125rem;
+    color: var(--mute);
+  }
+
+  .meta dd {
+    margin: 4px 0 0;
+    font-weight: 500;
+  }
+
+  .visual :global(> *) {
+    min-height: clamp(360px, 48vw, 600px);
+    border-radius: var(--radius-lg);
+  }
+
+  .body {
+    display: grid;
+    gap: clamp(48px, 7vw, 80px);
+    padding-block: var(--section-y);
+    max-width: calc(880px + var(--pad-x) * 2);
+  }
+
+  .body section {
+    display: grid;
+    gap: 20px;
+  }
+
+  .body h2 {
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .built {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .built li {
+    display: flex;
+    gap: 14px;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .tick {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .tick :global(svg) {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2.5;
+  }
+
+  .gallery {
+    display: grid;
+    gap: 20px;
+    padding-bottom: var(--section-y);
+  }
+
+  .gallery--portrait {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  }
+
+  figure {
+    margin: 0;
+    padding: 10px;
+    border-radius: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  figure img {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .next {
+    padding-bottom: var(--section-y);
+  }
+
+  .next a {
+    display: grid;
+    gap: 6px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .next .display {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .next .display span {
+    color: var(--accent);
+    display: inline-block;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .next a:hover .display span {
+      transform: translateX(8px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    .meta {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
